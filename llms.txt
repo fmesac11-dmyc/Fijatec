@@ -1,30 +1,25 @@
 # FIJANDES
 
-> FIJANDES vende fijaciones y soportación para obras en Chile: soportación de cañerías y ductos, perfil Strut 41x41, abrazaderas, anclajes mecánicos y químicos y fijación a gas. Cotización rápida (respuesta en menos de 24 horas hábiles), asesoría técnica y despacho a obra.
+> FIJANDES vende fijaciones y soportación para obras en Chile: soportación de cañerías y ductos, perfil Strut 41x41, abrazaderas, anclajes mecánicos y químicos y fijación a gas. Atiende a instaladores sanitarios, de clima/HVAC, eléctricos, de protección contra incendio y constructoras, con despacho a obra en Santiago y regiones. Operada por Vilumax SpA (RUT 78.406.975-3).
 
-Sitio: https://fmesac11-dmyc.github.io/Fijatec/
+Las cotizaciones se piden con el formulario del sitio (llega a ventas@fijandes.cl) o por WhatsApp al +56 9 5206 0911.
 
-## Líneas de producto
+## Productos
 
-- Soportación de cañerías y ductos: varilla roscada, tuercas, arandelas, tornillos de anclaje para hormigón y trapecios armados.
-- Perfil Strut 41x41 y accesorios: perfiles galvanizados, tuercas con resorte, escuadras, placas y prensas de viga.
-- Abrazaderas: metálicas con goma isofónica, metálicas simples y de nylon para canalización eléctrica.
-- Anclajes mecánicos y químicos: pernos de expansión, anclajes de alta carga y resinas epóxicas y viniléster para hormigón.
-- Fijación a gas: clavadoras a gas, clavos para hormigón y acero, y clips para instalaciones eléctricas.
+- [Soportación de cañerías y ductos](https://fmesac11-dmyc.github.io/Fijatec/#soportacion): varilla roscada, tuercas, arandelas, anclajes para hormigón y trapecios armados.
+- [Perfil Strut 41x41 y accesorios](https://fmesac11-dmyc.github.io/Fijatec/#strut): perfiles galvanizados, tuercas con resorte, escuadras, placas y prensas de viga.
+- [Abrazaderas](https://fmesac11-dmyc.github.io/Fijatec/#abrazaderas): metálicas con goma isofónica, metálicas simples y de nylon para canalización eléctrica.
+- [Anclajes mecánicos y químicos](https://fmesac11-dmyc.github.io/Fijatec/#anclajes): pernos de expansión, anclajes de alta carga y resinas epóxicas y viniléster.
+- [Fijación a gas](https://fmesac11-dmyc.github.io/Fijatec/#fijacion-gas): clavadoras a gas, clavos para hormigón y acero, y clips para instalaciones eléctricas.
 
-## A quién atiende
+## Cotizar y contacto
 
-Instaladores sanitarios, de clima/HVAC, eléctricos, de protección contra incendio (PCI) y constructoras de edificación. Asesoría en la selección de anclajes según carga, material base y exigencia sísmica.
+- [Formulario de cotización](https://fmesac11-dmyc.github.io/Fijatec/#cotizacion): envía la solicitud por correo a ventas@fijandes.cl.
+- [WhatsApp](https://wa.me/56952060911): +56 9 5206 0911.
+- [Preguntas frecuentes](https://fmesac11-dmyc.github.io/Fijatec/#preguntas): plazos, cobertura y cómo cotizar.
 
-## Cobertura
+## Optional
 
-Despacho a obra en Santiago y regiones.
-
-## Contacto
-
-- WhatsApp: +56 9 5206 0911
-- https://wa.me/56952060911
-
-## Empresa
-
-FIJANDES es operada por Vilumax SpA, RUT 78.406.975-3.
+- [Para quién trabajamos](https://fmesac11-dmyc.github.io/Fijatec/#para-quien): rubros que atendemos.
+- [Nosotros](https://fmesac11-dmyc.github.io/Fijatec/#nosotros): quiénes somos.
+- [Mapa del sitio](https://fmesac11-dmyc.github.io/Fijatec/sitemap.xml)
