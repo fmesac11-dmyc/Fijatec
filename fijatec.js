@@ -1,4 +1,4 @@
-/* FIJATEC: quote form → WhatsApp. User input only ever reaches the URL through
+/* FIJANDES: quote form → WhatsApp. User input only ever reaches the URL through
    encodeURIComponent and the page only through textContent. */
 (function () {
   "use strict";
@@ -55,7 +55,7 @@
       return error("Revisa el teléfono: solo números, espacios y +.", "tel");
     }
     msg.classList.remove("is-error");
-    var m = "Hola FIJATEC, quiero cotizar." +
+    var m = "Hola FIJANDES, quiero cotizar." +
       "\nNombre: " + val("nombre") +
       "\nEmpresa: " + val("empresa") +
       "\nRUT: " + (val("rut") || "-") +

@@ -1,6 +1,6 @@
-# FIJATEC
+# FIJANDES
 
-> FIJATEC vende fijaciones y soportación para obras en Chile: soportación de cañerías y ductos, perfil Strut 41x41, abrazaderas, anclajes mecánicos y químicos y fijación a gas. Cotización rápida (respuesta en menos de 24 horas hábiles), asesoría técnica y despacho a obra.
+> FIJANDES vende fijaciones y soportación para obras en Chile: soportación de cañerías y ductos, perfil Strut 41x41, abrazaderas, anclajes mecánicos y químicos y fijación a gas. Cotización rápida (respuesta en menos de 24 horas hábiles), asesoría técnica y despacho a obra.
 
 Sitio: https://fmesac11-dmyc.github.io/Fijatec/
 
@@ -27,4 +27,4 @@ Despacho a obra en Santiago y regiones.
 
 ## Empresa
 
-FIJATEC es operada por Vilumax SpA, RUT 78.406.975-3.
+FIJANDES es operada por Vilumax SpA, RUT 78.406.975-3.
