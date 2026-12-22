@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'none'; form-action https://wa.me; base-uri 'self'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'none'; form-action 'self' https://formsubmit.co https://wa.me; base-uri 'self'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="format-detection" content="telephone=no" />
     <title>FIJANDES | Fijaciones, anclajes y soportación para obras en Chile</title>
@@ -43,6 +43,7 @@
             "image": "https://fmesac11-dmyc.github.io/Fijatec/fijatec-og.jpg",
             "description": "Fijaciones y soportación para obras en Chile: soportación de cañerías, perfil Strut 41x41, abrazaderas, anclajes y fijación a gas. Cotiza por WhatsApp.",
             "telephone": "+56952060911",
+            "email": "ventas@fijandes.cl",
             "areaServed": { "@type": "Country", "name": "Chile" },
             "contactPoint": {
               "@type": "ContactPoint",
@@ -102,7 +103,7 @@
     <link rel="apple-touch-icon" href="fijandes-icono.png" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-cards.css" />
-    <noscript><style>#x-form, #theme-btn { display: none !important; }</style></noscript>
+    <noscript><style>#theme-btn { display: none !important; }</style></noscript>
     <style>
       /* FIJANDES brand, from the owner's reference: navy, orange, system-ui. */
       :root {
@@ -379,6 +380,9 @@
       .x-form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
       .x-form__msg { font-size: 14px; color: var(--text-secondary); }
       .x-form__msg.is-error { color: light-dark(#b8262c, #f1555b); }
+      .x-honey { display: none; }
+      .x-sent { grid-column: 1 / -1; margin: 0; padding: 14px 16px; border: 1px solid var(--fill-system-green); border-radius: 10px; background: var(--x-bg); font-weight: 600; }
+      .x-sent[hidden] { display: none; }
 
       /* Footer */
       .foot.x-foot {
@@ -624,7 +628,7 @@
               <div class="head">
                 <p class="head__eyebrow">Cotización rápida</p>
                 <h2>¿Necesitas fijaciones para tu proyecto?</h2>
-                <p class="head__sub">Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar. Respondemos en menos de 24 horas hábiles.</p>
+                <p class="head__sub">Completa el formulario y tu solicitud se enviará por correo a <a class="link" href="mailto:ventas@fijandes.cl">ventas@fijandes.cl</a>. Respondemos en menos de 24 horas hábiles.</p>
               </div>
               <a class="x-wa-chip" href="https://wa.me/56952060911" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#x-wa-icon" /></svg>
@@ -632,26 +636,31 @@
               </a>
               <noscript><p>Escríbenos por <a class="link" href="https://wa.me/56952060911" target="_blank" rel="noopener noreferrer">WhatsApp al +56 9 5206 0911</a></p></noscript>
             </div>
-            <div class="x-form" id="x-form" role="group" aria-label="Formulario de cotización">
+            <form class="x-form" id="x-form" method="POST" action="https://formsubmit.co/ventas@fijandes.cl" aria-label="Formulario de cotización">
+              <p class="x-sent" id="f-sent" role="status" hidden>¡Gracias! Recibimos tu solicitud y te responderemos pronto.</p>
+              <input type="hidden" name="_subject" value="Nueva solicitud de cotización - FIJANDES" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_next" value="https://fmesac11-dmyc.github.io/Fijatec/?enviado=1#cotizacion" />
+              <input class="x-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="x-field">
                 <label for="f-nombre">Nombre completo <i>*</i></label>
-                <input id="f-nombre" type="text" autocomplete="name" maxlength="100" required />
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required />
               </div>
               <div class="x-field">
                 <label for="f-empresa">Empresa <i>*</i></label>
-                <input id="f-empresa" type="text" autocomplete="organization" maxlength="100" required />
+                <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100" required />
               </div>
               <div class="x-field">
                 <label for="f-rut">RUT de empresa</label>
-                <input id="f-rut" type="text" placeholder="12.345.678-9" maxlength="12" />
+                <input id="f-rut" name="rut" type="text" placeholder="12.345.678-9" maxlength="12" />
               </div>
               <div class="x-field">
                 <label for="f-tel">Teléfono <i>*</i></label>
-                <input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9" maxlength="20" pattern="[0-9+ ]{8,20}" title="Solo números, espacios y +" required />
+                <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9" maxlength="20" pattern="[0-9+ ]{8,20}" title="Solo números, espacios y +" required />
               </div>
               <div class="x-field x-field--wide">
                 <label for="f-producto">Producto de interés <i>*</i></label>
-                <select id="f-producto" required>
+                <select id="f-producto" name="producto" required>
                   <option value="">Selecciona una línea</option>
                   <option>Soportación de cañerías y ductos</option>
                   <option>Perfil Strut 41x41 y accesorios</option>
@@ -663,13 +672,13 @@
               </div>
               <div class="x-field x-field--wide">
                 <label for="f-detalle">Detalle del requerimiento <i>*</i></label>
-                <textarea id="f-detalle" placeholder="Medidas, cantidades, material, comuna de entrega…" maxlength="1000" required></textarea>
+                <textarea id="f-detalle" name="detalle" placeholder="Medidas, cantidades, material, comuna de entrega…" maxlength="1000" required></textarea>
               </div>
               <div class="x-form__foot">
-                <button class="x-btn" type="button" id="f-send">Enviar solicitud por WhatsApp</button>
+                <button class="x-btn" type="submit" id="f-send">Enviar solicitud</button>
                 <p class="x-form__msg" id="f-msg" aria-live="polite">* Campos obligatorios</p>
               </div>
-            </div>
+            </form>
           </div>
         </section>
       </main>
@@ -682,6 +691,7 @@
           </div>
           <div class="x-foot__right">
             <a href="tel:+56952060911">+56 9 5206 0911</a>
+            <a href="mailto:ventas@fijandes.cl">ventas@fijandes.cl</a>
             <p>© 2026 FIJANDES · Vilumax SpA, RUT 78.406.975-3</p>
           </div>
         </div>
