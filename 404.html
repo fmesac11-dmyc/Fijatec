@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'none'; form-action https://wa.me; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f2a3d" />
+    <title>Página no encontrada | FIJATEC</title>
+    <link rel="icon" type="image/png" href="/Fijatec/fijatec-final-icono.png" />
+    <link rel="stylesheet" href="/Fijatec/hark.css" />
+    <style>
+      :root {
+        --x-bg: light-dark(#f6f7f8, #0c141a);
+        --x-pri: light-dark(#0f2a3d, #0a1a26);
+        --x-acc-fill: light-dark(#c2540f, #ff7a2e);
+        --x-acc-on: light-dark(#ffffff, #0c141a);
+        --x-acc-text: light-dark(#b84f0e, #ff7a2e);
+        --text-primary: light-dark(#14212b, #e9eef2);
+        --text-secondary: light-dark(#5a6772, #9fb0bc);
+        --fill-primary-on: var(--x-bg);
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      body { font: 16px/1.6 var(--sans); background: var(--x-bg); }
+      .page { padding-block: 0; gap: 0; min-height: 100vh; }
+      .x-bleed { margin-inline: calc(50% - 50vw); padding-inline: max(var(--gutter), calc(50vw - 50% + var(--gutter))); }
+      .x-head { background: var(--x-pri); }
+      .x-head__in { max-width: var(--page-max); margin-inline: auto; min-height: 62px; display: flex; align-items: center; }
+      .x-logo { display: inline-flex; align-items: center; min-height: var(--tap); line-height: 0; }
+      .x-logo img { display: block; height: 42px; width: auto; }
+      @media (max-width: 599px) { .x-logo img { height: 34px; } }
+      .x-404 { max-width: var(--page-max); margin-inline: auto; width: 100%; padding-block: clamp(56px, 10vw, 120px); display: grid; gap: 16px; justify-items: start; }
+      .x-tag { color: var(--x-acc-text); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+      .x-404 h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em; }
+      .x-404 p.x-lead { color: var(--text-secondary); max-width: 40em; }
+      .x-404 .links { gap: 12px; margin-top: 6px; }
+      .x-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 12px 22px; border-radius: 6px; border: 1.5px solid var(--x-acc-fill); background: var(--x-acc-fill); color: var(--x-acc-on); font: 700 15px/1.2 var(--sans); text-decoration: none; }
+      .x-btn:hover { filter: brightness(1.08); }
+      .x-btn--o { background: transparent; color: var(--text-primary); border-color: var(--text-primary); }
+      .x-btn--o:hover { filter: none; background: light-dark(#0f2a3d0d, #e9eef20d); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-head x-bleed">
+        <div class="x-head__in">
+          <a class="x-logo" href="/Fijatec/"><img src="/Fijatec/fijatec-final-blanco.png" alt="FIJATEC Fijaciones y Soportación" width="3068" height="800" loading="eager" /></a>
+        </div>
+      </header>
+      <main class="x-404">
+        <p class="x-tag">Error 404</p>
+        <h1>Página no encontrada</h1>
+        <p class="x-lead">La dirección que buscas no existe o cambió. Vuelve al inicio o escríbenos y te ayudamos con tu cotización.</p>
+        <div class="links">
+          <a class="x-btn" href="/Fijatec/">Volver al inicio</a>
+          <a class="x-btn x-btn--o" href="https://wa.me/56952060911" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 5206 0911</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

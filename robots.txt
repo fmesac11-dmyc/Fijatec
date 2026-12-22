@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fmesac11-dmyc.github.io/Fijatec/sitemap.xml
