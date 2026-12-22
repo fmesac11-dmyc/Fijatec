@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FIJATEC | Fijaciones, anclajes y soportación para obras en Chile</title>
+    <link rel="icon" type="image/png" href="fijatec-final-icono.png" />
+    <link rel="apple-touch-icon" href="fijatec-final-icono.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark-cards.css" />
+    <style>
+      /* FIJATEC brand, from the owner's reference: navy, orange, system-ui. */
+      :root {
+        --x-bg: light-dark(#f6f7f8, #0c141a);
+        --x-surf: light-dark(#ffffff, #14202a);
+        --x-line: light-dark(#dde2e6, #26363f);
+        --x-pri: light-dark(#0f2a3d, #0a1a26);
+        --x-acc: light-dark(#e8661a, #ff7a2e);
+        --x-acc-fill: light-dark(#c2540f, #ff7a2e);   /* orange behind text: white text passes 4.5:1 */
+        --x-acc-on: light-dark(#ffffff, #0c141a);
+        --x-acc-text: light-dark(#b84f0e, #ff7a2e);   /* orange text on light surfaces */
+        --x-acc-navy: #ff7a2e;                         /* orange text on navy */
+        --text-primary: light-dark(#14212b, #e9eef2);
+        --text-secondary: light-dark(#5a6772, #9fb0bc);
+        --text-tertiary: light-dark(#14212b4d, #e9eef24d);
+        --text-primary-on: light-dark(#ffffff, #0c141a);
+        --text-secondary-on: light-dark(#c9d3da, #33434f);
+        --fill-primary: light-dark(#0f2a3d, #e9eef2);
+        --fill-primary-on: var(--x-bg);
+        --fill-tertiary: var(--x-surf);
+        --stroke-primary: var(--x-line);
+        --stroke-secondary: light-dark(#e8ecef, #1e2c36);
+        --hover-wash: light-dark(#0f2a3d0d, #e9eef20d);
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --weight-medium: 600;
+        --weight-bold: 700;
+        --size-prose: 16px;
+      }
+      :focus-visible { outline-color: var(--x-acc); }
+      body { font: 16px/1.6 var(--sans); }
+      .page { padding-block: 0 0; gap: 0; }
+      .main { gap: 0; }
+
+      /* Full-width bands inside the page frame */
+      .x-bleed {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: max(var(--gutter), calc(50vw - 50% + var(--gutter)));
+      }
+
+      /* Header */
+      .x-head {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--x-pri);
+        color: #ffffff;
+      }
+      .x-head__in {
+        max-width: var(--page-max);
+        margin-inline: auto;
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .x-logo {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 19px;
+        line-height: 1;
+        color: #ffffff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+      }
+      .x-logo b { color: var(--x-acc-navy); font-weight: 800; }
+      .x-head .x-logo { align-self: center; line-height: 0; }
+      .x-logo img { display: block; height: 42px; width: auto; aspect-ratio: 3068 / 800; }
+      .x-foot .x-logo img { height: 48px; }
+      @media (max-width: 599px) { .x-head .x-logo img { height: 34px; } }
+      @media (max-width: 380px) {
+        .x-head__in { gap: 8px; }
+        .x-head .x-logo img { height: 32px; }
+        .x-head .x-btn { margin-left: 4px; padding: 10px 12px; }
+        .x-head .theme-btn { margin-left: 4px; }
+      }
+      .x-head nav { display: flex; align-items: center; gap: 4px; }
+      .x-head nav a:not(.x-btn) {
+        color: #e9eef2;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 6px;
+        min-height: var(--tap);
+        display: inline-flex;
+        align-items: center;
+      }
+      .x-head nav a:not(.x-btn):hover { background: rgb(255 255 255 / 0.08); }
+      .x-head .x-btn { margin-left: 8px; padding: 10px 16px; }
+      .x-head .theme-btn { color: #ffffff; background: rgb(255 255 255 / 0.1); margin-left: 6px; }
+      .x-head .theme-btn:hover { box-shadow: inset 0 0 0 100px rgb(255 255 255 / 0.08); }
+      @media (max-width: 599px) {
+        .x-head nav a:not(.x-btn) { display: none; }
+        .x-head .x-btn { padding: 10px 14px; font-size: 14px; }
+      }
+
+      /* Buttons */
+      .x-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: var(--tap);
+        padding: 12px 22px;
+        border-radius: 6px;
+        border: 1.5px solid var(--x-acc-fill);
+        background: var(--x-acc-fill);
+        color: var(--x-acc-on);
+        font: 700 15px/1.2 var(--sans);
+        text-decoration: none;
+        cursor: pointer;
+        transition: filter var(--dur-quick) ease;
+      }
+      .x-btn:hover { filter: brightness(1.08); }
+      .x-btn--o { background: transparent; border-color: #ffffff; color: #ffffff; }
+      .x-btn--o:hover { background: rgb(255 255 255 / 0.1); filter: none; }
+      .x-btn[disabled] { opacity: 0.6; cursor: default; }
+
+      /* Hero */
+      .x-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--x-pri);
+        color: #ffffff;
+        padding-block: clamp(56px, 9vw, 104px) clamp(48px, 8vw, 88px);
+      }
+      .x-hero__img {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .x-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgb(15 42 61 / 0.92) 0%, rgb(15 42 61 / 0.82) 40%, rgb(15 42 61 / 0.6) 70%, rgb(15 42 61 / 0.45) 100%);
+      }
+      .x-hero__in { max-width: var(--page-max); margin-inline: auto; display: grid; gap: 18px; justify-items: start; }
+      .x-tag {
+        color: var(--x-acc-text);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 1.4;
+      }
+      .x-hero .x-tag { color: var(--x-acc-navy); }
+      .x-hero h1 {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        max-width: 15em;
+      }
+      .x-hero p.x-lead { max-width: 40em; font-size: clamp(16px, 1.8vw, 18px); color: #dfe7ec; }
+      .x-hero .links { gap: 12px; margin-top: 6px; }
+
+      /* Stats bar */
+      .x-statsbar { background: var(--x-surf); border-bottom: 1px solid var(--x-line); }
+      .x-stats {
+        max-width: var(--page-max);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1px;
+        background: var(--x-line);
+        border-inline: 1px solid var(--x-line);
+      }
+      .x-stats > div { background: var(--x-surf); padding: 22px 20px; display: grid; gap: 4px; align-content: start; }
+      .x-stats b { color: var(--x-acc-text); font-size: 22px; line-height: 1.2; font-weight: 700; }
+      .x-stats span { color: var(--text-secondary); font-size: 14px; line-height: 1.4; }
+
+      /* Sections */
+      .section.x-bleed { border-top: 0; padding-block: clamp(48px, 7vw, 80px); }
+      .section.x-bleed > * { max-width: var(--page-max); margin-inline: auto; }
+      .x-white { background: var(--x-surf); --fill-tertiary: var(--x-bg); }
+      .head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .head__eyebrow { color: var(--x-acc-text); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+      .head h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.18; font-weight: 800; letter-spacing: -0.01em; max-width: 22em; }
+      .head__sub { justify-self: start; text-align: left; max-width: 62ch; font-size: 16px; line-height: 1.6; }
+
+      /* Cards: bordered, with a numbered navy square */
+      .cards > div, .photo-card { border: 1px solid var(--x-line); border-radius: 10px; }
+      .cards > div { padding: 22px; }
+      .cards h3, .photo-card__head h3 { font-weight: 700; font-size: 18px; }
+      .cards p { color: var(--text-secondary); }
+      .cards .x-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--x-pri);
+        color: var(--x-acc-navy);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 16px;
+        margin-bottom: 14px;
+      }
+      .photo-card__stage { border-radius: 10px 10px 0 0; overflow: hidden; }
+      .photo-card__photos img { object-fit: cover; }
+      .photo-card__note { color: var(--text-secondary); }
+      .photo-card__body:not(:has(> .btn)) > .link { border-radius: 6px; font-weight: 700; }
+
+      /* Audience list */
+      .x-aud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-aud li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border: 1px solid var(--x-line);
+        border-radius: var(--r-pill);
+        background: var(--x-surf);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .x-aud li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-acc); flex: none; }
+
+      /* Quote form */
+      .x-quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+      @media (max-width: 899px) { .x-quote { grid-template-columns: 1fr; } }
+      .x-quote__info { display: grid; gap: 16px; justify-items: start; }
+      .x-wa-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: var(--tap);
+        padding: 8px 16px 8px 12px;
+        border-radius: var(--r-pill);
+        background: var(--x-bg);
+        border: 1px solid var(--x-line);
+        color: var(--text-primary);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .x-wa-chip:hover { border-color: #25d366; }
+      .x-wa-chip svg { width: 22px; height: 22px; color: #1da851; }
+      .x-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 24px;
+        border: 1px solid var(--x-line);
+        border-radius: 10px;
+        background: var(--x-bg);
+      }
+      @media (max-width: 599px) { .x-form { grid-template-columns: 1fr; padding: 18px; } }
+      .x-field { display: grid; gap: 6px; }
+      .x-field--wide { grid-column: 1 / -1; }
+      .x-field label { font-size: 14px; font-weight: 600; }
+      .x-field label i { color: var(--x-acc-text); font-style: normal; }
+      .x-field :is(input, select, textarea) {
+        width: 100%;
+        min-height: var(--tap);
+        padding: 10px 12px;
+        border: 1px solid var(--x-line);
+        border-radius: 6px;
+        background: var(--x-surf);
+        color: var(--text-primary);
+        font: 16px/1.4 var(--sans);
+      }
+      .x-field textarea { min-height: 110px; resize: vertical; }
+      .x-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--x-acc); outline-offset: 1px; border-color: transparent; }
+      .x-field [aria-invalid="true"] { border-color: var(--fill-system-red); }
+      .x-form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+      .x-form__msg { font-size: 14px; color: var(--text-secondary); }
+      .x-form__msg.is-error { color: light-dark(#b8262c, #f1555b); }
+
+      /* Footer */
+      .foot.x-foot {
+        background: var(--x-pri);
+        color: #c9d3da;
+        border-top: 0;
+        padding-block: 36px calc(36px + 80px);
+      }
+      .x-foot__in { max-width: var(--page-max); margin-inline: auto; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+      .x-foot__brand { display: grid; gap: 8px; }
+      .x-foot .x-logo { justify-self: start; }
+      .x-foot__right { display: grid; gap: 6px; justify-items: end; text-align: right; }
+      .x-foot__right a { color: #ffffff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-foot__right a:hover { text-decoration: underline; }
+      @media (max-width: 599px) { .x-foot__right { justify-items: start; text-align: left; } }
+
+      /* Floating WhatsApp */
+      .x-wa {
+        position: fixed;
+        right: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        z-index: 2147483000;
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #25d366;
+        color: #ffffff;
+        box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+        animation: x-wa-pulse 2.4s var(--ease-out) infinite;
+        transition: transform var(--dur-quick) ease;
+      }
+      .x-wa:hover { transform: scale(1.06); }
+      .x-wa:focus-visible { outline: 2px solid var(--x-pri); outline-offset: 3px; border-radius: 50%; }
+      .x-wa svg { width: 32px; height: 32px; }
+      .x-wa__tip {
+        position: absolute;
+        right: calc(100% + 12px);
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 7px 12px;
+        border-radius: 6px;
+        background: var(--x-pri);
+        color: #ffffff;
+        font: 600 14px/1.3 var(--sans);
+        white-space: nowrap;
+        box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity var(--dur-quick) ease;
+      }
+      @media (hover: hover) and (min-width: 761px) {
+        .x-wa:hover .x-wa__tip, .x-wa:focus-visible .x-wa__tip { opacity: 1; visibility: visible; }
+      }
+      @keyframes x-wa-pulse {
+        0% { box-shadow: 0 6px 20px rgb(0 0 0 / 0.3), 0 0 0 0 rgb(37 211 102 / 0.5); }
+        70% { box-shadow: 0 6px 20px rgb(0 0 0 / 0.3), 0 0 0 14px rgb(37 211 102 / 0); }
+        100% { box-shadow: 0 6px 20px rgb(0 0 0 / 0.3), 0 0 0 0 rgb(37 211 102 / 0); }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-wa { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-head x-bleed">
+        <div class="x-head__in">
+          <a class="x-logo" href="#top"><img src="fijatec-final-blanco.png" alt="FIJATEC Fijaciones y Soportación" width="3068" height="800" /></a>
+          <nav aria-label="Secciones">
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a class="x-btn" href="#cotizacion">Cotizar ahora</a>
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema"></button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="x-hero x-bleed">
+          <img class="x-hero__img" src="fj-hero-obra.jpg" alt="" width="2400" height="1350" />
+          <div class="x-hero__in">
+            <p class="x-tag">Venta a obra · Despacho en Santiago y regiones</p>
+            <h1>Fijaciones y soportación para obras que no pueden fallar</h1>
+            <p class="x-lead">Soportación de cañerías y ductos, perfil Strut, abrazaderas, anclajes y fijación a gas para instaladores sanitarios, de clima, eléctricos, PCI y constructoras.</p>
+            <div class="links">
+              <a class="x-btn" href="#cotizacion">Solicitar cotización</a>
+              <a class="x-btn x-btn--o" href="#productos">Ver productos →</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-statsbar x-bleed">
+          <div class="x-stats">
+            <div><b>&lt; 24 h</b><span>Respuesta a cotizaciones</span></div>
+            <div><b>Santiago y regiones</b><span>Despacho a obra</span></div>
+            <div><b>Asesoría</b><span>Técnica en selección de anclajes y soportación</span></div>
+            <div><b>Contra pedido</b><span>Precios competitivos por volumen</span></div>
+          </div>
+        </div>
+
+        <section class="section x-bleed" id="nosotros">
+          <div class="head">
+            <p class="head__eyebrow">Sobre nosotros</p>
+            <h2>Tu proveedor técnico de fijación y soportación</h2>
+            <p class="head__sub">Somos un equipo chileno con experiencia en terreno y ventas técnicas de fijaciones para instalaciones. Te ayudamos a elegir el anclaje correcto según carga, material base y exigencia sísmica, y a armar la soportación de tu proyecto, con cotización rápida y despacho a obra.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <p class="x-ico" aria-hidden="true">1</p>
+              <h3>Cotización rápida</h3>
+              <p>Precios y disponibilidad en menos de 24 horas hábiles.</p>
+            </div>
+            <div>
+              <p class="x-ico" aria-hidden="true">2</p>
+              <h3>Asesoría técnica</h3>
+              <p>Selección de producto y armado de trapecios y soportes.</p>
+            </div>
+            <div>
+              <p class="x-ico" aria-hidden="true">3</p>
+              <h3>Despacho a obra</h3>
+              <p>Entrega directa en Santiago y regiones.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-bleed x-white" id="productos">
+          <div class="head">
+            <p class="head__eyebrow">Líneas de producto</p>
+            <h2>Todo para fijar y soportar, en un solo proveedor</h2>
+            <p class="head__sub">Cinco líneas pensadas para instaladores y constructoras. Fichas técnicas y certificados con cada cotización.</p>
+          </div>
+          <div class="photo-cards">
+            <article class="photo-card" id="soportacion">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="fj-soportacion-pci.jpg" alt="Cielo a la vista con cañerías rojas de protección contra incendios y bandejas portacables" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Soportación de cañerías y ductos</h3></div>
+                <p class="photo-card__note">Varilla roscada, tuercas, arandelas, tornillos de anclaje para hormigón y trapecios armados.</p>
+                <a class="link" href="#cotizacion" data-product="Soportación de cañerías y ductos">Solicitar cotización →</a>
+              </div>
+            </article>
+            <article class="photo-card" id="strut">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="fj-strut.jpg" alt="Perfil Strut 41x41 galvanizado con accesorios" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Perfil Strut 41x41 y accesorios</h3></div>
+                <p class="photo-card__note">Perfiles galvanizados, tuercas con resorte, escuadras, placas y prensas de viga.</p>
+                <a class="link" href="#cotizacion" data-product="Perfil Strut 41x41 y accesorios">Solicitar cotización →</a>
+              </div>
+            </article>
+            <article class="photo-card" id="abrazaderas">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="fj-abrazaderas.jpg" alt="Abrazaderas metálicas con goma isofónica y de nylon" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Abrazaderas</h3></div>
+                <p class="photo-card__note">Metálicas con goma isofónica, metálicas simples y de nylon para canalización eléctrica.</p>
+                <a class="link" href="#cotizacion" data-product="Abrazaderas">Solicitar cotización →</a>
+              </div>
+            </article>
+            <article class="photo-card" id="anclajes">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="cat-anclajes-mecanicos.jpg" alt="Pernos de expansión y anclajes para hormigón" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Anclajes mecánicos y químicos</h3></div>
+                <p class="photo-card__note">Pernos de expansión, anclajes de alta carga y resinas epóxicas y viniléster para hormigón.</p>
+                <a class="link" href="#cotizacion" data-product="Anclajes mecánicos y químicos">Solicitar cotización →</a>
+              </div>
+            </article>
+            <article class="photo-card" id="fijacion-gas">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="cat-fijacion-gas.jpg" alt="Clavadora a gas con clavos y clips" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Fijación a gas</h3></div>
+                <p class="photo-card__note">Clavadoras a gas, clavos para hormigón y acero, y clips para instalaciones eléctricas.</p>
+                <a class="link" href="#cotizacion" data-product="Fijación a gas">Solicitar cotización →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section x-bleed" id="para-quien">
+          <div class="head">
+            <p class="head__eyebrow">Para quién</p>
+            <h2>Trabajamos con quienes fijan y soportan en obra</h2>
+          </div>
+          <ul class="x-aud">
+            <li>Instaladores sanitarios</li>
+            <li>Clima / HVAC</li>
+            <li>Eléctricos</li>
+            <li>Protección contra incendio (PCI)</li>
+            <li>Constructoras de edificación</li>
+          </ul>
+        </section>
+
+        <section class="section x-bleed x-white" id="cotizacion">
+          <div class="x-quote">
+            <div class="x-quote__info">
+              <div class="head">
+                <p class="head__eyebrow">Cotización rápida</p>
+                <h2>¿Necesitas fijaciones para tu proyecto?</h2>
+                <p class="head__sub">Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar. Respondemos en menos de 24 horas hábiles.</p>
+              </div>
+              <a class="x-wa-chip" href="https://wa.me/56952060911" target="_blank" rel="noopener">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#x-wa-icon" /></svg>
+                WhatsApp +56 9 5206 0911
+              </a>
+            </div>
+            <div class="x-form" id="x-form" role="group" aria-label="Formulario de cotización">
+              <div class="x-field">
+                <label for="f-nombre">Nombre completo <i>*</i></label>
+                <input id="f-nombre" type="text" autocomplete="name" required />
+              </div>
+              <div class="x-field">
+                <label for="f-empresa">Empresa <i>*</i></label>
+                <input id="f-empresa" type="text" autocomplete="organization" required />
+              </div>
+              <div class="x-field">
+                <label for="f-rut">RUT de empresa</label>
+                <input id="f-rut" type="text" placeholder="12.345.678-9" />
+              </div>
+              <div class="x-field">
+                <label for="f-tel">Teléfono <i>*</i></label>
+                <input id="f-tel" type="tel" autocomplete="tel" placeholder="+56 9" required />
+              </div>
+              <div class="x-field x-field--wide">
+                <label for="f-producto">Producto de interés <i>*</i></label>
+                <select id="f-producto" required>
+                  <option value="">Selecciona una línea</option>
+                  <option>Soportación de cañerías y ductos</option>
+                  <option>Perfil Strut 41x41 y accesorios</option>
+                  <option>Abrazaderas</option>
+                  <option>Anclajes mecánicos y químicos</option>
+                  <option>Fijación a gas</option>
+                  <option>Múltiples productos</option>
+                </select>
+              </div>
+              <div class="x-field x-field--wide">
+                <label for="f-detalle">Detalle del requerimiento <i>*</i></label>
+                <textarea id="f-detalle" placeholder="Medidas, cantidades, material, comuna de entrega…" required></textarea>
+              </div>
+              <div class="x-form__foot">
+                <button class="x-btn" type="button" id="f-send">Enviar solicitud por WhatsApp</button>
+                <p class="x-form__msg" id="f-msg" aria-live="polite">* Campos obligatorios</p>
+                <a id="f-fallback" href="https://wa.me/56952060911" target="_blank" rel="noopener" hidden>WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot x-foot x-bleed">
+        <div class="x-foot__in">
+          <div class="x-foot__brand">
+            <a class="x-logo" href="#top"><img src="fijatec-final-blanco.png" alt="FIJATEC Fijaciones y Soportación" width="3068" height="800" loading="lazy" /></a>
+            <p>Fijaciones y soportación para obras. Santiago y regiones.</p>
+          </div>
+          <div class="x-foot__right">
+            <a href="tel:+56952060911">+56 9 5206 0911</a>
+            <p>© 2026 FIJATEC · Vilumax SpA, RUT 78.406.975-3</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="x-wa-icon" viewBox="0 0 32 32"><path fill="currentColor" d="M16.003 3C8.832 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3Zm0 23.8c-1.94 0-3.85-.52-5.51-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.2 16c0-5.96 4.85-10.8 10.8-10.8 5.96 0 10.8 4.84 10.8 10.8 0 5.96-4.84 10.8-10.8 10.8Zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.32-.38.49-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.14-.29-.22-.62-.38Z"/></symbol>
+    </svg>
+    <a class="x-wa" href="https://wa.me/56952060911?text=Hola%20FIJATEC%2C%20quiero%20cotizar%20fijaciones%20y%20soportaci%C3%B3n" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#x-wa-icon" /></svg>
+      <span class="x-wa__tip">¿Cotizamos?</span>
+    </a>
+
+    <script src="hark.js"></script>
+    <script src="hark-cards.js"></script>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var fields = { nombre: $("f-nombre"), empresa: $("f-empresa"), rut: $("f-rut"), tel: $("f-tel"), producto: $("f-producto"), detalle: $("f-detalle") };
+        var required = ["nombre", "empresa", "tel", "producto", "detalle"];
+        var msg = $("f-msg"), send = $("f-send"), fallback = $("f-fallback");
+
+        // A product card's link picks its line in the form.
+        document.querySelectorAll("[data-product]").forEach(function (a) {
+          a.addEventListener("click", function () { fields.producto.value = a.getAttribute("data-product"); });
+        });
+
+        function val(k) { return fields[k].value.trim(); }
+        function submit() {
+          var missing = required.filter(function (k) {
+            var bad = !val(k);
+            fields[k].setAttribute("aria-invalid", bad ? "true" : "false");
+            return bad;
+          });
+          if (missing.length) {
+            msg.textContent = "Completa los campos obligatorios (*).";
+            msg.classList.add("is-error");
+            fields[missing[0]].focus();
+            return;
+          }
+          msg.classList.remove("is-error");
+          var m = "Hola FIJATEC, quiero cotizar." +
+            "\nNombre: " + val("nombre") +
+            "\nEmpresa: " + val("empresa") +
+            "\nRUT: " + (val("rut") || "-") +
+            "\nTeléfono: " + val("tel") +
+            "\nProducto: " + val("producto") +
+            "\nDetalle: " + val("detalle");
+          var url = "https://wa.me/56952060911?text=" + encodeURIComponent(m);
+          var w = null;
+          try { w = window.open(url, "_blank"); } catch (e) { w = null; }
+          if (w) { try { w.opener = null; } catch (e) {} }
+          else { fallback.href = url; fallback.click(); }
+          msg.textContent = "Abrimos WhatsApp con tu solicitud. Solo falta presionar enviar.";
+        }
+        send.addEventListener("click", submit);
+        Object.keys(fields).forEach(function (k) {
+          fields[k].addEventListener("input", function () { if (val(k)) fields[k].setAttribute("aria-invalid", "false"); });
+          if (k !== "detalle") fields[k].addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+        });
+      })();
+    </script>
+  </body>
+</html>
